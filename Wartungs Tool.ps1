@@ -990,8 +990,6 @@ $selectWSUSErrors.Add_Click(
 
 
 
-    # Convert WSUS UTC timestamps to Vienna local time
-
     Function Convert-WSUSDateTime {
 
         Param($DateTime)
@@ -1144,8 +1142,6 @@ $selectWSUSErrors.Add_Click(
 
 
 
-        # FullDomainName and IP
-
         $outputText = $computer.FullDomainName +
 
             " (IP:" + $computer.IPAddress +
@@ -1158,8 +1154,6 @@ $selectWSUSErrors.Add_Click(
 
 
 
-        # Hardware info
-
         $outputText = " Hardware info".PadRight($HeaderChars) +
 
             ": " + $computer.Make + " " + $computer.Model
@@ -1169,8 +1163,6 @@ $selectWSUSErrors.Add_Click(
         $guiLabel3.Text += $outputText + "`r`n"
 
 
-
-        # Operating system
 
         $outputText = " Operating system".PadRight($HeaderChars) +
 
@@ -1182,8 +1174,6 @@ $selectWSUSErrors.Add_Click(
 
 
 
-        # Update failed
-
         $outputText = " Update failed".PadRight($HeaderChars) +
 
             ": " + $computerFailed.FailedCount
@@ -1193,8 +1183,6 @@ $selectWSUSErrors.Add_Click(
         $guiLabel3.Text += $outputText + "`r`n"
 
 
-
-        # Update unknown
 
         $outputText = " Update unknown".PadRight($HeaderChars) +
 
@@ -1206,8 +1194,6 @@ $selectWSUSErrors.Add_Click(
 
 
 
-        # Update not installed
-
         $outputText = " Update not installed".PadRight($HeaderChars) +
 
             ": " + $computerFailed.NotInstalledCount
@@ -1217,8 +1203,6 @@ $selectWSUSErrors.Add_Click(
         $guiLabel3.Text += $outputText + "`r`n"
 
 
-
-        # Update installed pending reboot
 
         $outputText = " Update installed pending reboot".PadRight($HeaderChars) +
 
@@ -1230,8 +1214,6 @@ $selectWSUSErrors.Add_Click(
 
 
 
-        # Last sync result
-
         $outputText = " Last sync result".PadRight($HeaderChars) +
 
             ": " + $computer.LastSyncResult
@@ -1241,8 +1223,6 @@ $selectWSUSErrors.Add_Click(
         $guiLabel3.Text += $outputText + "`r`n"
 
 
-
-        # Last sync time (Vienna local time)
 
         $outputText = " Last sync time".PadRight($HeaderChars) +
 
@@ -1254,8 +1234,6 @@ $selectWSUSErrors.Add_Click(
 
 
 
-        # Last status report (Vienna local time)
-
         $outputText = " Last status report".PadRight($HeaderChars) +
 
             ": " + (Convert-WSUSDateTime $computer.LastReportedStatusTime)
@@ -1266,8 +1244,6 @@ $selectWSUSErrors.Add_Click(
 
 
 
-        # Last updated (Vienna local time)
-
         $outputText = " Last update".PadRight($HeaderChars) +
 
             ": " + (Convert-WSUSDateTime $computerFailed.LastUpdated)
@@ -1277,8 +1253,6 @@ $selectWSUSErrors.Add_Click(
         $guiLabel3.Text += $outputText + "`r`n"
 
 
-
-        # Failed updates
 
         $computerUpdatesFailed = @(
 
