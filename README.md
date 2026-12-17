@@ -73,7 +73,11 @@ To specify the number of days to look back for event logs (default is 30):
 
 <details>
 <summary><b>Changelog</b></summary>
-**v0.9.3**  
+
+**v0.9.3.2**
+- "Check WSUS Errors" now checks last status report and last contact to find anomalous computers that don't report update errors but don't update at all
+  
+**v0.9.3**
 - "Get Last updates" now fetches the current build number, checks the release information table from Microsoft and states the availability date for the currently installed OS Version  
 **v0.9.2**
 - Cosmetic changes/Typos fixed
